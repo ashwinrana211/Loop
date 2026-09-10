@@ -1,0 +1,138 @@
+.page {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  overflow: hidden;
+}
+
+.glow {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background:
+    radial-gradient(480px circle at 15% 20%, var(--color-primary-soft), transparent 60%),
+    radial-gradient(420px circle at 85% 80%, var(--color-primary-soft), transparent 55%);
+  opacity: 0.9;
+  pointer-events: none;
+  animation: drift 12s ease-in-out infinite alternate;
+}
+
+.card {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 400px;
+  padding: 2.25rem 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  animation: rise 520ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.form > * {
+  animation: field-in 480ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.form > *:nth-child(1) {
+  animation-delay: 60ms;
+}
+
+.form > *:nth-child(2) {
+  animation-delay: 120ms;
+}
+
+.form > *:nth-child(3) {
+  animation-delay: 180ms;
+}
+
+.form > *:nth-child(4) {
+  animation-delay: 220ms;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.subtitle {
+  font-size: 0.95rem;
+  color: var(--color-text-muted);
+  line-height: 1.5;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.submit {
+  width: 100%;
+  padding: 0.8rem 1.1rem;
+  margin-top: 0.25rem;
+}
+
+.switchLink {
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+  text-align: center;
+}
+
+.switchLink a {
+  color: var(--color-primary);
+  font-weight: 600;
+  transition: color var(--transition-fast);
+}
+
+.switchLink a:hover {
+  color: var(--color-primary-hover);
+  text-decoration: underline;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(22px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes field-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes drift {
+  from {
+    transform: translate(0, 0) scale(1);
+  }
+  to {
+    transform: translate(-2%, 2%) scale(1.08);
+  }
+}
+
+@media (max-width: 480px) {
+  .card {
+    padding: 1.75rem 1.35rem;
+    border-radius: var(--radius-md);
+  }
+}

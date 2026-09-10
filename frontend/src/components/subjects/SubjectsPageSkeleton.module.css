@@ -1,0 +1,45 @@
+.headerRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.title {
+  width: 200px;
+  height: 1.6rem;
+  border-radius: var(--radius-sm);
+}
+
+.newButton {
+  width: 130px;
+  height: 2.6rem;
+  border-radius: var(--radius-sm);
+}
+
+.summaryCard {
+  height: 4.5rem;
+  border: 1px solid var(--color-border);
+}
+
+.controlsRow {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.search {
+  flex: 1;
+  height: 2.6rem;
+  border-radius: var(--radius-sm);
+}
+
+.sort {
+  width: 160px;
+  height: 2.6rem;
+  border-radius: var(--radius-sm);
+}
+
+.card {
+  height: 11rem;
+  border: 1px solid var(--color-border);
+}

@@ -1,0 +1,63 @@
+.headerCard {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  height: 8.5rem;
+  border: 1px solid var(--color-border);
+}
+
+.title {
+  width: 220px;
+  height: 1.6rem;
+  border-radius: var(--radius-sm);
+}
+
+.subtitle {
+  width: 300px;
+  height: 1rem;
+  border-radius: var(--radius-sm);
+}
+
+.quickActionsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+}
+
+.actionCard {
+  height: 5.5rem;
+  border: 1px solid var(--color-border);
+}
+
+.continueCard {
+  height: 9rem;
+  border: 1px solid var(--color-border);
+}
+
+.listCard {
+  height: 14rem;
+  border: 1px solid var(--color-border);
+}
+
+.subjectsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+.subjectCard {
+  height: 9rem;
+  border: 1px solid var(--color-border);
+}
+
+@media (max-width: 900px) {
+  .quickActionsGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .quickActionsGrid {
+    grid-template-columns: 1fr;
+  }
+}

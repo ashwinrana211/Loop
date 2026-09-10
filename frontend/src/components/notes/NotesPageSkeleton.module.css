@@ -1,0 +1,40 @@
+.headerRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.title {
+  width: 120px;
+  height: 1.5rem;
+  border-radius: var(--radius-sm);
+}
+
+.button {
+  width: 120px;
+  height: 2.6rem;
+  border-radius: var(--radius-sm);
+}
+
+.controlsRow {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.search {
+  flex: 1;
+  height: 2.6rem;
+  border-radius: var(--radius-sm);
+}
+
+.select {
+  width: 160px;
+  height: 2.6rem;
+  border-radius: var(--radius-sm);
+}
+
+.card {
+  height: 10rem;
+  border: 1px solid var(--color-border);
+}

@@ -1,0 +1,350 @@
+.shell {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* ---------------------------------------------------------------------- */
+/* Mobile-only trigger. The sidebar is off-canvas when closed, so this is */
+/* the only reachable way to open it - hidden again once it's open (the   */
+/* toggle inside the drawer itself takes over from there).                */
+/* ---------------------------------------------------------------------- */
+.mobileMenuButton {
+  position: fixed;
+  top: 1rem;
+  left: 1rem;
+  z-index: 60;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text);
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  transition: background var(--transition-fast), border-color var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.mobileMenuButton:hover {
+  background: var(--color-surface-muted);
+  border-color: color-mix(in srgb, var(--color-primary) 35%, var(--color-border));
+}
+
+.mobileMenuButton:active {
+  transform: scale(0.95);
+}
+
+.mobileMenuButton svg {
+  transition: transform var(--transition-fast);
+}
+
+.mobileMenuButton:hover svg {
+  transform: scale(1.1);
+}
+
+@media (min-width: 641px) {
+  .mobileMenuButton {
+    display: none;
+  }
+}
+
+/* ---------------------------------------------------------------------- */
+/* Sidebar                                                                 */
+/* Mobile-first: an off-canvas drawer, hidden until opened.                */
+/* ---------------------------------------------------------------------- */
+.sidebar {
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 55;
+  width: 260px;
+  max-width: 82vw;
+  display: flex;
+  flex-direction: column;
+  padding: 1rem 1rem 1.5rem;
+  gap: 1.5rem;
+  background: var(--color-surface);
+  border-right: 1px solid var(--color-border);
+  transform: translateX(-100%);
+  transition: transform var(--transition-base);
+  overflow-y: auto;
+}
+
+.sidebarOpen {
+  transform: translateX(0);
+  box-shadow: var(--shadow-md);
+}
+
+.sidebarHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.logo {
+  min-width: 0;
+}
+
+.sidebarToggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  flex-shrink: 0;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  transition: background var(--transition-fast), color var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.sidebarToggle:hover {
+  background: var(--color-surface-muted);
+  color: var(--color-text);
+}
+
+.sidebarToggle:active {
+  transform: scale(0.92);
+}
+
+.sidebarToggle svg {
+  transition: transform var(--transition-fast);
+}
+
+.sidebarToggle:hover svg {
+  transform: scale(1.1);
+}
+
+.nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  flex: 1;
+}
+
+.navLink {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.65rem 0.75rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--color-text);
+  transition: background var(--transition-fast), color var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.navLink:hover {
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+  transform: translateX(3px);
+}
+
+.navLink:active {
+  transform: translateX(3px) scale(0.96);
+}
+
+.navLinkActive {
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
+.navLinkActive::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 3px;
+  height: 60%;
+  border-radius: var(--radius-full);
+  background: var(--color-primary);
+}
+
+.navIcon {
+  flex-shrink: 0;
+  transition: transform var(--transition-fast), color var(--transition-fast);
+}
+
+.navLink:hover .navIcon {
+  transform: scale(1.15) rotate(-4deg);
+}
+
+.navLabel {
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.navDivider {
+  height: 1px;
+  margin: 0.5rem 0.75rem;
+  background: var(--color-border);
+  flex-shrink: 0;
+}
+
+.userArea {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: auto;
+  border-top: 1px solid var(--color-border);
+  padding-top: 1rem;
+}
+
+.userEmail {
+  padding: 0 0.75rem;
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.logoutButton {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.65rem 0.75rem;
+  border-radius: var(--radius-sm);
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: inherit;
+  text-align: left;
+  transition: background var(--transition-fast), color var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.logoutButton:hover {
+  background: var(--color-danger-bg);
+  color: var(--color-danger);
+  transform: translateX(3px);
+}
+
+.logoutButton:hover .navIcon {
+  transform: scale(1.15);
+}
+
+.logoutButton:active {
+  transform: translateX(3px) scale(0.96);
+}
+
+/* ---------------------------------------------------------------------- */
+/* Backdrop - only ever shown behind the mobile drawer.                   */
+/* ---------------------------------------------------------------------- */
+.backdrop {
+  display: none;
+}
+
+.main {
+  flex: 1;
+  min-width: 0;
+  padding: 5.5rem 1.25rem 2rem;
+}
+
+@media (max-width: 640px) {
+  .backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    border: none;
+    background: rgba(10, 9, 15, 0.4);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--transition-base);
+  }
+
+  .backdropVisible {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
+/* ---------------------------------------------------------------------- */
+/* Tablet and up: the sidebar becomes a permanent, in-flow rail that       */
+/* starts icon-only and expands in place (no overlay, no backdrop). The   */
+/* toggle button lives at the top of the rail, so it stays perfectly      */
+/* aligned with the icons below it in both states.                        */
+/* ---------------------------------------------------------------------- */
+@media (min-width: 641px) {
+  .sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: 76px;
+    max-width: none;
+    padding: 1rem 0.5rem;
+    transform: none;
+    transition: width var(--transition-base);
+  }
+
+  .sidebarOpen {
+    width: 240px;
+    box-shadow: var(--shadow-md);
+  }
+
+  /* The sidebar is fixed (out of normal flow), so the content area reserves
+     space for it with a matching margin that animates in step with it. */
+  .main {
+    margin-left: 76px;
+    padding: 2rem;
+    transition: margin-left var(--transition-base);
+  }
+
+  .sidebarOpen ~ .main {
+    margin-left: 240px;
+  }
+
+  .sidebarHeader {
+    justify-content: center;
+  }
+
+  .sidebarOpen .sidebarHeader {
+    justify-content: space-between;
+  }
+
+  /* Collapsed: only the toggle, nav icons, and logout icon are visible - */
+  /* no logo, no labels, no user email.                                   */
+  .logo,
+  .userEmail {
+    display: none;
+  }
+
+  .sidebarOpen .logo,
+  .sidebarOpen .userEmail {
+    display: flex;
+  }
+
+  .navLabel {
+    display: none;
+  }
+
+  .sidebarOpen .navLabel {
+    display: inline;
+  }
+
+  .navLink,
+  .logoutButton {
+    justify-content: center;
+  }
+
+  .sidebarOpen .navLink,
+  .sidebarOpen .logoutButton {
+    justify-content: flex-start;
+  }
+
+  .backdrop {
+    display: none !important;
+  }
+}

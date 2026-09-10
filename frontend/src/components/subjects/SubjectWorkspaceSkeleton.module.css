@@ -1,0 +1,44 @@
+.headerBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.backLink {
+  width: 90px;
+  height: 0.9rem;
+  border-radius: var(--radius-sm);
+}
+
+.title {
+  width: 240px;
+  height: 1.6rem;
+  border-radius: var(--radius-sm);
+}
+
+.progressLine {
+  width: 200px;
+  height: 0.85rem;
+  border-radius: var(--radius-sm);
+}
+
+.navBar {
+  height: 2.5rem;
+  border-radius: var(--radius-sm);
+}
+
+.statCard {
+  height: 4.5rem;
+  border: 1px solid var(--color-border);
+}
+
+.treeCard {
+  height: 12rem;
+  border: 1px solid var(--color-border);
+}
+
+@media (max-width: 900px) {
+  .statCard {
+    grid-column: span 1;
+  }
+}
